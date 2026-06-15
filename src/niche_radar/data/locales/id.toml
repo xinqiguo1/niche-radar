@@ -1,0 +1,28 @@
+# Indonesian locale. Powers market: id.
+# Complaint vocabulary authored for niche-radar (the original research lacked id terms).
+lang = "id"
+script = "latin"
+
+seeds = ["aplikasi", "aplikasi untuk", "aplikasi terbaik", "aplikasi gratis"]
+
+expansion_chars = [
+  "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+  "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+]
+
+stop_words = ["aplikasi", "untuk", "terbaik", "gratis", "yang", "di", "iphone", "android"]
+
+noise_patterns = ["arti", "cara menghapus"]
+
+[complaint_themes]
+ads               = ["iklan"]
+crash             = ["keluar sendiri", "force close"]
+slow              = ["lambat", "lemot"]
+pricing           = ["mahal", "langganan"]
+bug               = ["error", "bug"]
+sync              = ["sinkron"]
+login             = ["masuk", "akun"]
+update_regression = ["update"]
+missing_feature   = ["tidak bisa", "gak bisa"]
+data_loss         = ["data hilang"]
+notifications     = ["notifikasi"]

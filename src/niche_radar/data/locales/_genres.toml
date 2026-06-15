@@ -1,0 +1,11 @@
+# App Store genre IDs for the legacy category-RSS charts. These are Apple-global
+# numeric IDs (identical across every country), so they live here, not per-locale.
+# Focused on utility / low-dev / generic categories rather than games/entertainment.
+
+[genres]
+"6002" = "utilities"
+"6007" = "productivity"
+"6012" = "lifestyle"
+"6013" = "health_fitness"
+"6015" = "finance"
+"6017" = "education"

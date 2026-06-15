@@ -1,0 +1,28 @@
+# Arabic locale. Powers market: sa (Saudi Arabia).
+# Complaint vocabulary authored for niche-radar (the original research lacked ar terms).
+lang = "ar"
+script = "rtl"
+
+seeds = ["تطبيق", "افضل تطبيق", "تطبيق مجاني", "برنامج"]
+
+expansion_chars = [
+  "ا", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص",
+  "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "ه", "و", "ي",
+]
+
+stop_words = ["تطبيق", "افضل", "مجاني", "برنامج", "للايفون", "للاندرويد"]
+
+noise_patterns = ["معنى", "كيف احذف"]
+
+[complaint_themes]
+ads               = ["إعلانات", "اعلانات"]
+crash             = ["يتعطل", "ينهار"]
+slow              = ["بطيء"]
+pricing           = ["غالي", "اشتراك"]
+bug               = ["خطأ"]
+sync              = ["مزامنة"]
+login             = ["تسجيل الدخول", "حساب"]
+update_regression = ["تحديث"]
+missing_feature   = ["لا يعمل"]
+data_loss         = ["فقدت البيانات"]
+notifications     = ["إشعار"]

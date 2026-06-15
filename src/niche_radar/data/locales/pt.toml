@@ -1,0 +1,31 @@
+# Portuguese locale. Powers market: br (Brazil).
+# Complaint vocabulary authored for niche-radar (the original research lacked pt terms).
+lang = "pt"
+script = "latin"
+
+seeds = ["app", "aplicativo para", "melhor app", "app grátis", "aplicativo de"]
+
+expansion_chars = [
+  "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+  "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+]
+
+stop_words = [
+  "app", "aplicativo", "melhor", "grátis", "gratis", "para", "de", "da", "do",
+  "iphone", "android", "que", "como",
+]
+
+noise_patterns = ["significado", "como desinstalar"]
+
+[complaint_themes]
+ads               = ["anúncio", "publicidade"]
+crash             = ["trava", "fecha sozinho"]
+slow              = ["lento"]
+pricing           = ["caro", "assinatura"]
+bug               = ["erro"]
+sync              = ["sincroniz"]
+login             = ["entrar", "conta"]
+update_regression = ["atualização"]
+missing_feature   = ["não funciona"]
+data_loss         = ["dados perdidos", "perdi"]
+notifications     = ["notificação"]

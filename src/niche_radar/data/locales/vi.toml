@@ -1,0 +1,28 @@
+# Vietnamese locale. Powers market: vn.
+# Complaint vocabulary authored for niche-radar (the original research lacked vi terms).
+lang = "vi"
+script = "latin"
+
+seeds = ["ứng dụng", "app", "ứng dụng miễn phí", "app cho"]
+
+expansion_chars = [
+  "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+  "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+]
+
+stop_words = ["ứng", "dụng", "app", "miễn", "phí", "cho", "tốt", "nhất", "iphone", "android"]
+
+noise_patterns = ["nghĩa là", "cách xóa"]
+
+[complaint_themes]
+ads               = ["quảng cáo"]
+crash             = ["văng", "sập"]
+slow              = ["chậm", "lag"]
+pricing           = ["đắt", "đăng ký"]
+bug               = ["lỗi"]
+sync              = ["đồng bộ"]
+login             = ["đăng nhập", "tài khoản"]
+update_regression = ["cập nhật"]
+missing_feature   = ["không hoạt động", "không dùng được"]
+data_loss         = ["mất dữ liệu"]
+notifications     = ["thông báo"]

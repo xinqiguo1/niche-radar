@@ -1,0 +1,28 @@
+# Korean locale. Powers market: kr.
+lang = "ko"
+script = "cjk"
+
+seeds = ["앱", "어플", "무료 어플", "어플 추천", "관리 어플", "기록 앱", "계산 앱"]
+
+expansion_chars = ["가", "나", "다", "라", "마", "바", "사", "아", "자", "차", "카", "타", "파", "하"]
+
+stop_words = [
+  "앱", "어플", "무료", "추천", "관리", "기록", "계산", "뜻",
+  "아이폰", "안드로이드", "게임", "디시", "사이트",
+]
+
+noise_patterns = ["주가", "강제", "차단", "초기화", "강제종료", "디시", "추천인"]
+
+[complaint_themes]
+ads               = ["광고"]
+crash             = ["튕", "충돌"]
+slow              = ["느", "버벅"]
+pricing           = ["유료", "비싸", "결제"]
+bug               = ["버그", "오류"]
+sync              = ["동기화"]
+login             = ["로그인", "계정"]
+update_regression = ["업데이트"]
+paid_still_ads    = ["결제했는데"]
+missing_feature   = ["안돼", "기능"]
+data_loss         = ["데이터"]
+notifications     = ["알림"]

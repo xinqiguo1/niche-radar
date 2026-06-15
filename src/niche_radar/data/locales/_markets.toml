@@ -1,0 +1,68 @@
+# Markets: country code -> (Google suggest hl, locale language, App Store storefront).
+#
+# A market is a COUNTRY; a locale is a LANGUAGE. They are intentionally separate:
+# one locale file can power several markets. Below, both `es` (Spain) and `mx`
+# (Mexico) resolve to es.toml — the shared-locale relationship made explicit.
+#
+# To add a market: add a block here whose `lang` points at a <lang>.toml that exists
+# (packaged, or in your --locales-dir / $NICHE_RADAR_LOCALES). No Python changes.
+
+[jp]
+hl = "ja"
+lang = "ja"
+store_country = "jp"
+
+[de]
+hl = "de"
+lang = "de"
+store_country = "de"
+
+[es]
+hl = "es"
+lang = "es"
+store_country = "es"
+
+[mx]
+hl = "es-419"
+lang = "es"          # reuses es.toml — same language, different storefront
+store_country = "mx"
+
+[kr]
+hl = "ko"
+lang = "ko"
+store_country = "kr"
+
+[fr]
+hl = "fr"
+lang = "fr"
+store_country = "fr"
+
+[it]
+hl = "it"
+lang = "it"
+store_country = "it"
+
+[br]
+hl = "pt-BR"
+lang = "pt"
+store_country = "br"
+
+[sa]
+hl = "ar"
+lang = "ar"
+store_country = "sa"
+
+[id]
+hl = "id"
+lang = "id"
+store_country = "id"
+
+[th]
+hl = "th"
+lang = "th"
+store_country = "th"
+
+[vn]
+hl = "vi"
+lang = "vi"
+store_country = "vn"

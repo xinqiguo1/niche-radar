@@ -1,0 +1,30 @@
+# French locale. Powers market: fr.
+lang = "fr"
+script = "latin"
+
+seeds = ["application", "appli", "meilleure application", "application pour", "appli gratuite"]
+
+expansion_chars = [
+  "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+  "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+]
+
+stop_words = [
+  "application", "appli", "meilleure", "pour", "gratuite", "gratuit", "de", "la",
+  "le", "les", "des", "iphone", "android", "que", "est",
+]
+
+noise_patterns = ["prix", "enlever", "désinstall", "signification"]
+
+[complaint_themes]
+ads               = ["publicité"]
+crash             = ["plante"]
+slow              = ["lent"]
+pricing           = ["abonnement", "cher"]
+bug               = ["erreur"]
+sync              = ["synchro"]
+login             = ["connexion"]
+update_regression = ["mise à jour"]
+missing_feature   = ["ne fonctionne"]
+data_loss         = ["perdu"]
+notifications     = ["notification"]

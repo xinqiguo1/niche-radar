@@ -1,0 +1,45 @@
+# Japanese locale. Powers market: jp.
+lang = "ja"
+script = "cjk"          # no spaces -> whole-token clustering, substring complaint match
+
+# Demand-side autocomplete seeds. Deliberately category-neutral (generic function
+# words like "manage" / "record" are OK; specific category words are not) so the scan
+# discovers demand rather than presupposing it.
+seeds = [
+  "アプリ", "無料 アプリ", "おすすめ アプリ", "管理 アプリ",
+  "記録 アプリ", "計算 アプリ", "便利 アプリ", "アプリ ない",
+]
+
+# Hiragana expansion table: "seed + space + char" pries deeper completions out of Google.
+expansion_chars = [
+  "あ", "い", "う", "え", "お", "か", "き", "く", "け", "こ",
+  "さ", "し", "す", "せ", "そ", "た", "ち", "つ", "て", "と",
+  "な", "に", "ぬ", "ね", "の", "は", "ひ", "ふ", "へ", "ほ",
+  "ま", "み", "む", "め", "も", "や", "ゆ", "よ",
+  "ら", "り", "る", "れ", "ろ", "わ",
+]
+
+stop_words = [
+  "アプリ", "無料", "おすすめ", "管理", "計算", "記録", "便利", "ない", "とは",
+  "意味", "英語", "使い方", "iphone", "android", "pc", "ゲーム", "アプリケーション",
+]
+
+# Non-app noise: stock tickers, dictionary lookups, uninstall/cancel intents.
+noise_patterns = [
+  "株", "意味", "とは", "仕方", "できない", "消す", "停止", "退会", "削除",
+  "アンインストール", "なん ?j", "早見",
+]
+
+[complaint_themes]
+ads               = ["広告"]
+crash             = ["落ち", "クラッシュ"]
+slow              = ["重い", "遅い"]
+pricing           = ["課金", "有料", "高い"]
+bug               = ["バグ", "不具合"]
+sync              = ["同期"]
+login             = ["ログイン"]
+update_regression = ["アップデート", "更新"]
+paid_still_ads    = ["課金しても広告", "有料なのに広告"]
+missing_feature   = ["できない"]
+data_loss         = ["データ消", "データが消"]
+notifications     = ["通知"]

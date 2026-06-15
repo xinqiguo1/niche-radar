@@ -1,0 +1,30 @@
+# Spanish locale. Powers markets: es (Spain), mx (Mexico).
+lang = "es"
+script = "latin"
+
+seeds = ["app", "aplicación para", "mejor app", "app gratis", "app para llevar"]
+
+expansion_chars = [
+  "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+  "n", "ñ", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+]
+
+stop_words = [
+  "app", "aplicación", "aplicacion", "mejor", "gratis", "para", "llevar", "de",
+  "la", "el", "los", "iphone", "android", "que",
+]
+
+noise_patterns = ["significado", "qué es", "como desinstalar"]
+
+[complaint_themes]
+ads               = ["anuncio", "publicidad"]
+crash             = ["se cierra", "se bloquea"]
+slow              = ["lento"]
+pricing           = ["costoso", "caro", "suscripción"]
+bug               = ["error"]
+sync              = ["sincron"]
+login             = ["iniciar sesión", "cuenta"]
+update_regression = ["actualización"]
+missing_feature   = ["no funciona"]
+data_loss         = ["datos perdidos", "se perdieron"]
+notifications     = ["notificación"]

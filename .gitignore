@@ -1,0 +1,25 @@
+# --- Data / outputs (NEVER commit collected data) ---
+# Anchored to repo root so they do NOT match the packaged locale data in
+# src/niche_radar/data/ (those TOMLs ARE the product and must be committed).
+/data/
+/niche-radar-data/
+*.jsonl
+/report*.md
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,32 @@
+# German locale. Powers market: de.
+lang = "de"
+script = "latin"        # space-separated -> token-split clustering
+
+seeds = ["app", "app für", "beste app", "kostenlose app", "app zum"]
+
+expansion_chars = [
+  "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+  "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+]
+
+stop_words = [
+  "app", "apps", "für", "beste", "kostenlose", "kostenlos", "zum", "die", "der",
+  "das", "und", "iphone", "android", "im", "auf", "mit", "store", "bedeutung",
+  "um", "zu", "von", "apple", "youtube", "xiaomi",
+]
+
+noise_patterns = ["bedeutung"]
+
+[complaint_themes]
+ads               = ["werbung"]
+crash             = ["absturz", "stürzt ab"]
+slow              = ["langsam"]
+pricing           = ["abo", "teuer", "abonnement"]
+bug               = ["fehler"]
+sync              = ["synchron"]
+login             = ["anmeld"]
+update_regression = ["aktualisierung"]
+paid_still_ads    = ["trotzdem werbung"]
+missing_feature   = ["funktioniert nicht"]
+data_loss         = ["verloren"]
+notifications     = ["benachrichtigung"]

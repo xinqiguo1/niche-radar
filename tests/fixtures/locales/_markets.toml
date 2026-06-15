@@ -1,0 +1,11 @@
+# Test fixture market registry: adds `pl`, and overrides `de`'s storefront to prove
+# that a user directory overlays on top of the packaged registry.
+[pl]
+hl = "pl"
+lang = "pl"
+store_country = "pl"
+
+[de]
+hl = "de"
+lang = "de"
+store_country = "at"   # overridden from packaged "de" to prove overlay wins

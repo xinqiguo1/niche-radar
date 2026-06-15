@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "niche-radar"
+version = "0.1.0"
+description = "Find underserved app-market niches from free data, built for non-English markets."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["app-store", "aso", "market-research", "niche", "scraping", "non-english"]
+authors = [{ name = "niche-radar contributors" }]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+  "requests>=2.31",
+  "typer>=0.12",
+  "tomli>=2.0 ; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+play = ["google-play-scraper>=1.2"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/your-org/niche-radar"
+Issues = "https://github.com/your-org/niche-radar/issues"
+
+[project.scripts]
+niche-radar = "niche_radar.cli.app:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/niche_radar"]
+# Non-Python files under the package (data/locales/*.toml) are included automatically.
+
+[tool.pytest.ini_options]
+markers = ["network: hits the live network; skipped by default in CI"]
+addopts = "-m 'not network'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"

@@ -1,0 +1,27 @@
+# Italian locale. Powers market: it.
+lang = "it"
+script = "latin"
+
+seeds = ["app", "app per", "migliore app", "app gratis"]
+
+expansion_chars = [
+  "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+  "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+]
+
+stop_words = ["app", "per", "migliore", "gratis", "di", "la", "il", "le", "iphone", "android"]
+
+noise_patterns = ["significato", "come disinstallare"]
+
+[complaint_themes]
+ads               = ["pubblicità"]
+crash             = ["si chiude"]
+slow              = ["lento"]
+pricing           = ["abbonamento", "costoso"]
+bug               = ["errore"]
+sync              = ["sincron"]
+login             = ["accesso"]
+update_regression = ["aggiornamento"]
+missing_feature   = ["non funziona"]
+data_loss         = ["perso"]
+notifications     = ["notifiche"]

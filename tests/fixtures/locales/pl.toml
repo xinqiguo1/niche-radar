@@ -1,0 +1,11 @@
+# Test fixture: a user-supplied Polish locale proving "add a market = add config".
+lang = "pl"
+script = "latin"
+seeds = ["aplikacja", "najlepsza aplikacja", "aplikacja do"]
+expansion_chars = ["a", "b", "c"]
+stop_words = ["aplikacja", "najlepsza", "iphone", "android"]
+noise_patterns = ["co to", "jak usunąć"]
+
+[complaint_themes]
+ads = ["reklama", "reklamy"]
+crash = ["zawiesza"]

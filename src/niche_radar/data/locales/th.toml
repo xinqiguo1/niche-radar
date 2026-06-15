@@ -1,0 +1,31 @@
+# Thai locale. Powers market: th.
+# NOTE: Thai has no inter-word spaces. Google autocomplete tokenizes it unreliably, so
+# demand clusters for `th` are LOW-CONFIDENCE (a proper segmenter like pythainlp would be
+# needed for trustworthy tokens). Supply/gap scoring still works. Complaint vocabulary
+# authored for niche-radar (the original research lacked th terms).
+lang = "th"
+script = "cjk"          # no spaces -> whole-token / substring handling
+
+seeds = ["แอป", "แอพ", "แอพฟรี", "แอปสำหรับ"]
+
+expansion_chars = [
+  "ก", "ข", "ค", "ง", "จ", "ฉ", "ช", "ซ", "ด", "ต", "ถ", "ท", "น", "บ",
+  "ป", "ผ", "ฝ", "พ", "ฟ", "ม", "ย", "ร", "ล", "ว", "ส", "ห", "อ",
+]
+
+stop_words = ["แอป", "แอพ", "แอพฟรี", "สำหรับ", "ฟรี", "iphone", "android"]
+
+noise_patterns = ["แปลว่า", "วิธีลบ"]
+
+[complaint_themes]
+ads               = ["โฆษณา"]
+crash             = ["เด้ง", "แครช"]
+slow              = ["ช้า", "อืด"]
+pricing           = ["แพง", "สมัครสมาชิก"]
+bug               = ["บั๊ก", "ผิดพลาด"]
+sync              = ["ซิงค์"]
+login             = ["เข้าสู่ระบบ", "บัญชี"]
+update_regression = ["อัปเดต"]
+missing_feature   = ["ใช้ไม่ได้"]
+data_loss         = ["ข้อมูลหาย"]
+notifications     = ["แจ้งเตือน"]
