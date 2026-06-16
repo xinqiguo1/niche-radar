@@ -1,0 +1,14 @@
+{
+  "name": "niche-radar",
+  "owner": {
+    "name": "niche-radar contributors",
+    "url": "https://github.com/xinqiguo1"
+  },
+  "plugins": [
+    {
+      "name": "niche-radar",
+      "source": "./",
+      "description": "Find underserved app-market niches from free multi-channel data, built for non-English markets."
+    }
+  ]
+}

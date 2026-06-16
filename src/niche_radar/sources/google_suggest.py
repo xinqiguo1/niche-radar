@@ -34,9 +34,12 @@ def expand_market(
     depth: int = 1,
     max_queries: int = 2000,
     char_limit: "int | None" = None,
+    seeds: "list[str] | None" = None,
 ) -> list[dict]:
     loc = market.locale
-    seeds = loc.seeds
+    # ``seeds`` overrides the locale's broad seed list — this is Focus mode: a single
+    # user topic narrows the autocomplete neighbourhood (fewer probes, faster, sharper).
+    seeds = list(seeds) if seeds else list(loc.seeds)
     chars = loc.expansion_chars[:char_limit] if char_limit else loc.expansion_chars
 
     records: list[dict] = []
@@ -83,10 +86,10 @@ class GoogleSuggest:
 
     def collect(self, market: Market, ws: Workspace, http: HttpClient,
                 *, depth: int = 1, max_queries: int = 2000,
-                char_limit: "int | None" = None, day: "str | None" = None,
-                **_) -> SourceResult:
-        recs = expand_market(http, market, depth=depth,
-                             max_queries=max_queries, char_limit=char_limit)
+                char_limit: "int | None" = None, seeds: "list[str] | None" = None,
+                day: "str | None" = None, **_) -> SourceResult:
+        recs = expand_market(http, market, depth=depth, max_queries=max_queries,
+                             char_limit=char_limit, seeds=seeds)
         ws.write(market.cc, "suggest", recs, day)
         status = CollectStatus.OK if recs else CollectStatus.EMPTY
         return SourceResult(self.name, market.cc, status, count=len(recs), records=recs)

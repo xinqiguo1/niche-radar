@@ -14,6 +14,38 @@ code change**.
 
 > ⚠️ Alpha. APIs and the scoring model may change before 1.0.
 
+## Install
+
+niche-radar ships as an **agent skill** — ask in plain language and the host model drives
+the CLI, picks the few phrases worth probing (so it stays fast), reads the scored output,
+and writes you a readable, cited brief. **No LLM API key needed** — the host model does the
+synthesis.
+
+**Claude Code** (recommended):
+```
+/plugin marketplace add xinqiguo1/niche-radar
+/plugin install niche-radar
+```
+
+**Other Agent-Skills hosts** (Codex, Cursor, Copilot, Gemini CLI, …) via the open
+[Skills CLI](https://github.com/vercel-labs/skills):
+```bash
+npx skills add xinqiguo1/niche-radar -g
+```
+
+Then just ask: *"What underserved language-learning app niches are there in Japan?"*
+
+Installing the skill brings the **instructions**; on first use the skill installs the Python
+**engine** straight from this repo — **no PyPI**, no manual clone:
+```bash
+pip install "niche-radar @ git+https://github.com/xinqiguo1/niche-radar"
+```
+The skill spec lives in [`skills/niche-radar/SKILL.md`](./skills/niche-radar/SKILL.md) — the
+source of truth for how the model invokes it.
+
+> Prefer the raw CLI? It exposes the **exact same** six commands as the skill — see
+> [Quickstart](#quickstart) below.
+
 ## Why it's different
 
 - **Multi-channel, all free.** Google autocomplete (demand), Apple App Store charts +
@@ -27,15 +59,31 @@ code change**.
 
 ## Quickstart
 
+niche-radar is **self-contained** — clone the repo and install it locally; no PyPI required.
+
 ```bash
-pip install niche-radar          # core loop
-pip install 'niche-radar[play]'  # + Google Play review text (optional, heavier)
+git clone https://github.com/xinqiguo1/niche-radar && cd niche-radar
+pip install -e .                 # core loop — installs the `niche-radar` command
+pip install -e '.[play]'         # + Google Play review text (optional, heavier)
+# don't want to install at all? run straight from source:
+#   PYTHONPATH=src python -m niche_radar markets
 
 niche-radar markets              # list available markets
-niche-radar scan --markets jp    # collect → analyze → report, end to end
+
+# Fast, focused scan (recommended) — a topic keeps it to a handful of probes (~1 min):
+niche-radar scan --markets jp --query "language learning" \
+  --sources google_suggest,apple_charts,itunes_supply,apple_reviews \
+  --max-phrases 12 --review-top-n 5 --char-limit 8 --skip-genres
+
+# Whole-market sweep (no topic) — thorough but slow (probes hundreds of phrases):
+niche-radar scan --markets jp
 ```
 
 The scan writes raw data and a `report.md` under `./niche-radar-data/`.
+
+> **Why `--query`?** The supply side probes the App Store once per demand phrase, and that
+> endpoint is rate-limited to ~3.2s/call. A focused topic means a dozen probes (fast); a
+> whole-market sweep means hundreds (minutes). Probe few and precise, not broad.
 
 ### Commands
 
@@ -51,7 +99,17 @@ The scan writes raw data and a `report.md` under `./niche-radar-data/`.
 ```bash
 # once a topic looks promising, profile its real competitors:
 niche-radar rivals --market it --queries "quiz patente,patente b,esame patente"
+
+# split it up: collect once, then re-analyze / re-render without re-fetching:
+niche-radar collect --markets jp --query "language learning" --out ./nr-data
+niche-radar analyze --markets jp --out ./nr-data    # gap scores + secondary digests
+niche-radar report  --markets jp --out ./nr-data    # just re-render report.md
 ```
+
+Every command accepts `--out` (workspace root), `--day` (date dir override), and
+`--locales-dir` (extra locale overlay). Run `niche-radar <command> --help` for the full
+flag list. **The CLI and the Claude skill expose the exact same six commands** — whichever
+you use, you lose nothing.
 
 ## How it works
 
