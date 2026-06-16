@@ -1,0 +1,11 @@
+{
+  "name": "niche-radar",
+  "displayName": "niche-radar",
+  "description": "Find underserved app-market niches from free multi-channel data (App Store, Google autocomplete, reviews, Reddit), built for non-English markets. The model drives the CLI and writes the readable brief.",
+  "version": "0.1.0",
+  "author": { "name": "niche-radar contributors" },
+  "homepage": "https://github.com/xinqiguo1/niche-radar",
+  "repository": "https://github.com/xinqiguo1/niche-radar",
+  "license": "Apache-2.0",
+  "keywords": ["app-store", "aso", "market-research", "niche", "non-english"]
+}

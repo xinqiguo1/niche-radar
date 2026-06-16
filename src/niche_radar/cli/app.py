@@ -63,6 +63,8 @@ def markets(locales_dir: Optional[str] = typer.Option(None, help="extra locale d
 def collect(
     markets: Optional[str] = typer.Option(None, help="comma-separated market codes (default: all)"),
     sources: Optional[str] = typer.Option(None, help="comma-separated source names (default: all)"),
+    query: Optional[str] = typer.Option(
+        None, help="Focus mode: a topic to scope autocomplete (few precise phrases, fast)"),
     out: str = typer.Option(DEFAULT_OUT, help="workspace root"),
     depth: int = typer.Option(1, help="autocomplete expansion depth (1 or 2)"),
     max_phrases: int = typer.Option(300, help="supply probe cap per market"),
@@ -80,16 +82,20 @@ def collect(
     names = [s.strip() for s in sources.split(",")] if sources else None
     _do_collect(reg, ccs, names, Workspace(out),
                 depth=depth, max_phrases=max_phrases, char_limit=char_limit,
-                top=top, skip_genres=skip_genres, review_top_n=review_top_n, day=day)
+                top=top, skip_genres=skip_genres, review_top_n=review_top_n, day=day,
+                query=query)
 
 
 def _do_collect(reg, ccs, names, ws, *, depth, max_phrases, char_limit,
-                top, skip_genres, review_top_n, day):
+                top, skip_genres, review_top_n, day, query=None):
     pipeline = src.ordered(names)
     http = HttpClient()
+    # Focus mode: a topic query reseeds autocomplete (few precise phrases -> few supply
+    # probes -> fast), replacing the locale's broad whole-market seed sweep.
+    seeds = [query.strip()] if query and query.strip() else None
     opts = dict(depth=depth, max_phrases=max_phrases, char_limit=char_limit,
                 top=top, skip_genres=skip_genres, genres=reg.genres(),
-                top_n=review_top_n, day=day)
+                top_n=review_top_n, day=day, seeds=seeds)
 
     market_sources = [s for s in pipeline if src.scope_of(s) == "market"]
     global_sources = [s for s in pipeline if src.scope_of(s) == "global"]
@@ -161,6 +167,12 @@ def report(
 @app.command()
 def scan(
     markets: Optional[str] = typer.Option(None, help="comma-separated market codes (default: all)"),
+    query: Optional[str] = typer.Option(
+        None, help="Focus mode: a topic to scope autocomplete (few precise phrases, fast)"),
+    sources: Optional[str] = typer.Option(
+        None, help="comma-separated source names to run (default: all). "
+                   "Drop 'reddit_demand' for non-English markets — it's English-only and "
+                   "can stall on networks that block Reddit."),
     out: str = typer.Option(DEFAULT_OUT, help="workspace root"),
     depth: int = typer.Option(1, help="autocomplete expansion depth (1 or 2)"),
     max_phrases: int = typer.Option(300, help="supply probe cap per market"),
@@ -175,10 +187,11 @@ def scan(
     """Collect -> analyze, end to end."""
     reg = _registry(locales_dir)
     ccs = _market_list(reg, markets)
+    names = [s.strip() for s in sources.split(",")] if sources else None
     ws = Workspace(out)
-    _do_collect(reg, ccs, None, ws, depth=depth, max_phrases=max_phrases,
+    _do_collect(reg, ccs, names, ws, depth=depth, max_phrases=max_phrases,
                 char_limit=char_limit, top=100, skip_genres=skip_genres,
-                review_top_n=review_top_n, day=day)
+                review_top_n=review_top_n, day=day, query=query)
     _do_analyze(reg, ccs, ws, day=day, top=top, secondary=True)
 
 
